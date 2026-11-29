@@ -45,7 +45,7 @@ Under the original rule, 272 of the 720 masked scenarios returned zero CDPE mont
 
 Seed sensitivity at the masked NARR SPEI-6 empirical baseline is modest: varying the base seed over five values gives 68 to 84 months, with a mean of 76.6, against 6 months under the first-occurrence rule.
 
-The corrected variance decomposition of CDPE month counts (exact closed shares of the balanced 720-scenario design) is:
+The corrected variance decomposition of CDPE month counts (exact variance shares of the balanced 720-scenario design) is:
 
 | Factor | Raw counts, before | Raw counts, after | Log counts, before | Log counts, after |
 |---|---|---|---|---|
@@ -77,7 +77,7 @@ For SPEI-1, the mask alone accounts for 46 to 10 of the 46 to 3 collapse, and th
 
 The value difference is real but secondary. Among valid cell-months at SPEI-1, the dry tail (values at or below -1.5) holds 3.9 percent of cell-months in the nClimGrid gamma product against 5.7 percent in SPEIbase, while the wet tails (at or above +1.5) are nearly identical (8.1 percent against 7.9 percent). A thinner dry tail converts fewer gate-passing months even where coverage is equal.
 
-Reading. Where both products have data they are recognisably the same phenomenon, but the frozen coverage gate is silently a rule about geographic coverage: on a CONUS-only grid it disqualifies most months before their values are ever tested. Product comparisons of CDPE counts that do not hold coverage fixed confound the gate with the climate signal.
+Where both products have data, they show the same phenomenon, but the frozen coverage gate is also a rule about geographic coverage. On a CONUS-only grid it disqualifies most months before their values are tested. Product comparisons of CDPE counts that do not hold coverage fixed confound the gate with the climate signal.
 
 ## S4. Split-era rate ratios
 
@@ -134,7 +134,7 @@ Range of the stratified ratio point estimate when each exposed month is left out
 
 ## S7. Pole-relative strata
 
-The pole-relative table of the main text (its Table 4) is repeated here for completeness. Cells within 4.0 degrees of both poles are assigned to the nearer pole, and controls are the same calendar months of non-CDPE years classified by the CDPE month poles.
+The pole-relative table of the main text (its Table 4) is repeated here for completeness. Cells within 4.0 degrees of both poles are assigned to the nearer pole, and controls are the same calendar months of non-CDPE years classified by the CDPE month's poles.
 
 | Hazard | Stratum | Rate ratio (95 percent interval) | CDPE-month reports | Share of CDPE-month reports |
 |---|---|---|---|---|
@@ -145,7 +145,7 @@ The pole-relative table of the main text (its Table 4) is repeated here for comp
 | Hail (at least 1.00 in) | Near wet pole | 1.13 (0.69 to 1.74) | 1,062 | 4.1 percent |
 | Hail (at least 1.00 in) | Elsewhere | 1.04 (0.78 to 1.35) | 24,475 | 93.7 percent |
 
-The lagged run classifies the following month's reports by the regime month poles, with controls drawn from the following months of matched non-CDPE regime months (1,979 control month instances). It gives:
+The lagged run classifies the following month's reports by the regime month's poles, with controls drawn from the following months of matched non-CDPE regime months (1,979 control month instances). It gives:
 
 | Hazard | Stratum | Rate ratio (95 percent interval) | Following-month reports | Share of following-month reports |
 |---|---|---|---|---|
@@ -260,7 +260,7 @@ For the 20 baseline dry poles at or north of 47.75 N, the outcomes under expansi
 | Month no longer qualifies | 3 | 4 |
 | Dry pole moves south | 0 | 0 |
 
-In each expanded run, 7 of the new catalog's dry poles sit on the new top row. Given more room to the north, the dry pole moves north in 11 of the 17 cases (53 N domain) and 11 of the 16 cases (55 N domain) in which the month still qualifies, and it never moves south, so in those months the SPEI-1 minimum lies in Canada and the baseline pole is its clipped position at the domain boundary. Only 5 to 6 of the 20 poles are stable at the same cell. The qualification of the months is more robust than the pole coordinates: 17 of the 20 months still qualify at 53 N and 16 of 20 at 55 N, because the buffer around the relocated pole still passes the detector's gates. The catalog of record stays the 52, so this section is a robustness result, not a redefinition, and the test does not indict the southern or interior poles.
+In each expanded run, 7 of the new catalog's dry poles sit on the new top row. Given more room to the north, the dry pole moves north in 11 of the 17 cases (53 N domain) and 11 of the 16 cases (55 N domain) in which the month still qualifies, and it never moves south, so in those months the SPEI-1 minimum lies in Canada and the baseline pole is its clipped position at the domain boundary. Only 5 to 6 of the 20 poles are stable at the same cell. The qualification of the months is more robust than the pole coordinates: 17 of the 20 months still qualify at 53 N and 16 of 20 at 55 N, because the buffer around the relocated pole still passes the detector's gates. The catalog of record stays the 52, so this section is a robustness result, not a redefinition, and the test does not call the southern or interior poles into question.
 
 ## S12. Poisson and negative binomial estimates under the same inference
 
