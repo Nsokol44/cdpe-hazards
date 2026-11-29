@@ -362,6 +362,36 @@ def style_booktabs(table):
     for cell in rows[-1].cells:
         _set_cell_border(cell, "bottom", "single", 12)
 
+    # Voice pass 2026-11-29: repeating header row + fixed layout. The
+    # header row repeats on continuation pages (Tables 3 and 4 split
+    # across pages in the LibreOffice render without it), and a fixed
+    # layout with explicit widths keeps every table inside the 6.0 in
+    # text measure (Letter, 1.25 in side margins).
+    trPr0 = rows[0]._tr.get_or_add_trPr()
+    if trPr0.find(qn("w:tblHeader")) is None:
+        trPr0.append(OxmlElement("w:tblHeader"))
+    widths = [cell.width for cell in rows[0].cells]
+    assert all(w is not None for w in widths), \
+        "header cells need widths before fixing the layout"
+    assert abs(sum(w.inches for w in widths) - 6.0) < 0.01, \
+        "table widths sum to %.2f in, not 6.0" % sum(
+            w.inches for w in widths)
+    table.autofit = False
+    tblPr = table._tbl.tblPr
+    if tblPr.find(qn("w:tblLayout")) is None:
+        _layout = OxmlElement("w:tblLayout")
+        _layout.set(qn("w:type"), "fixed")
+        tblPr.append(_layout)
+    grid = table._tbl.find(qn("w:tblGrid"))
+    if grid is not None:
+        for gc, w in zip(grid.findall(qn("w:gridCol")), widths):
+            gc.set(qn("w:w"), str(int(w.twips)))
+    for row in rows:
+        for ci, cell in enumerate(row.cells):
+            cell.width = widths[ci]
+    for ci, col in enumerate(table.columns):
+        col.width = widths[ci]
+
 
 INLINE = re.compile(r"(\*\*.+?\*\*|\*[^*]+?\*|\[@[^\]]+\]|(?<![\w@])@\w+)")
 
@@ -525,14 +555,38 @@ def main() -> int:
     assert len(_t2.columns) == 4, "Table 2 must have four columns"
     _widths = [Inches(1.55), Inches(1.15), Inches(1.65), Inches(1.65)]
     _t2.autofit = False
-    _layout = OxmlElement("w:tblLayout")
-    _layout.set(qn("w:type"), "fixed")
-    _t2._tbl.tblPr.append(_layout)
+    if _t2._tbl.tblPr.find(qn("w:tblLayout")) is None:
+        _layout = OxmlElement("w:tblLayout")
+        _layout.set(qn("w:type"), "fixed")
+        _t2._tbl.tblPr.append(_layout)
+    _grid2 = _t2._tbl.find(qn("w:tblGrid"))
+    if _grid2 is not None:
+        for _gc, _w in zip(_grid2.findall(qn("w:gridCol")), _widths):
+            _gc.set(qn("w:w"), str(int(_w.twips)))
     for _row in _t2.rows:
         for _ci, _cell in enumerate(_row.cells):
             _cell.width = _widths[_ci]
     for _ci, _col in enumerate(_t2.columns):
         _col.width = _widths[_ci]
+
+    # Voice pass 2026-11-29: Table 1 layout, no content change. The
+    # Months column at the default equal 1.00 in breaks "configurations"
+    # mid-word in the LibreOffice render; widen it and narrow the short
+    # columns. Widths sum to the 6.0 in text measure.
+    _t1 = doc.tables[0]
+    assert len(_t1.columns) == 6, "Table 1 must have six columns"
+    _w1 = [Inches(0.90), Inches(0.95), Inches(1.35), Inches(0.70),
+           Inches(0.65), Inches(1.45)]
+    assert abs(sum(_w.inches for _w in _w1) - 6.0) < 0.01
+    _grid1 = _t1._tbl.find(qn("w:tblGrid"))
+    if _grid1 is not None:
+        for _gc, _w in zip(_grid1.findall(qn("w:gridCol")), _w1):
+            _gc.set(qn("w:w"), str(int(_w.twips)))
+    for _row in _t1.rows:
+        for _ci, _cell in enumerate(_row.cells):
+            _cell.width = _w1[_ci]
+    for _ci, _col in enumerate(_t1.columns):
+        _col.width = _w1[_ci]
     _next = _t2._tbl.getnext()
     if _next is not None and _next.tag == qn("w:p"):
         _Paragraph(_next, doc).paragraph_format.space_before = Pt(6)

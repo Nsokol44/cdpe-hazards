@@ -77,6 +77,35 @@ def style_booktabs(table):
     for cell in rows[-1].cells:
         _set_cell_border(cell, "bottom", "single", 12)
 
+    # Voice pass 2026-11-29: repeating header row + fixed layout. The
+    # header row repeats on continuation pages, and a fixed layout with
+    # explicit widths keeps every table inside the 6.0 in text measure
+    # (Letter, 1.25 in side margins).
+    trPr0 = rows[0]._tr.get_or_add_trPr()
+    if trPr0.find(qn("w:tblHeader")) is None:
+        trPr0.append(OxmlElement("w:tblHeader"))
+    widths = [cell.width for cell in rows[0].cells]
+    assert all(w is not None for w in widths), \
+        "header cells need widths before fixing the layout"
+    assert abs(sum(w.inches for w in widths) - 6.0) < 0.01, \
+        "table widths sum to %.2f in, not 6.0" % sum(
+            w.inches for w in widths)
+    table.autofit = False
+    tblPr = table._tbl.tblPr
+    if tblPr.find(qn("w:tblLayout")) is None:
+        _layout = OxmlElement("w:tblLayout")
+        _layout.set(qn("w:type"), "fixed")
+        tblPr.append(_layout)
+    grid = table._tbl.find(qn("w:tblGrid"))
+    if grid is not None:
+        for gc, w in zip(grid.findall(qn("w:gridCol")), widths):
+            gc.set(qn("w:w"), str(int(w.twips)))
+    for row in rows:
+        for ci, cell in enumerate(row.cells):
+            cell.width = widths[ci]
+    for ci, col in enumerate(table.columns):
+        col.width = widths[ci]
+
 
 def main() -> int:
     raw = MS.read_text(encoding="utf-8")
