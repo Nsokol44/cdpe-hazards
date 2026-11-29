@@ -1,0 +1,25 @@
+{
+  "provenance": {
+    "source_url": "https://www.spc.noaa.gov/wcm/data/1950-2025_actual_tornadoes.csv",
+    "source_page": "https://www.spc.noaa.gov/wcm/ (Severe Weather Database Files, 1950-2025)",
+    "file_name": "1950-2025_actual_tornadoes.csv",
+    "retrieval_date": "2026-11-29",
+    "size_bytes": 9023445,
+    "md5": "70155da9280c9a73cc84819ee74c6caf"
+  },
+  "diagnostics": {
+    "file_rows_total": 73458,
+    "rows_1980_2023": 50087,
+    "sg_values": {
+      "1": 50087
+    },
+    "dup_yr_om_pairs": 3,
+    "rows_missing_begin_coords": 0,
+    "rows_in_domain_box": 49991,
+    "rows_outside_box": 96,
+    "distinct_tornado_total_1980_2023_domain": 49991,
+    "months_with_zero_distinct": 2,
+    "segment_series_total_manuscript": 54607,
+    "distinct_to_segment_ratio": 0.915468712802388
+  }
+}
