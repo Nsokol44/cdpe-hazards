@@ -6,19 +6,19 @@ affiliation: "Department of Geography and Sustainability, University of Tennesse
 
 Supplementary Information for the manuscript "Do tornadoes, hail, and heat waves occur differently during concurrent drought-pluvial months? A count-model analysis over the contiguous United States", submitted to Theoretical and Applied Climatology.
 
-## S1. The aligned catalog and the Arm A port
+## S1. The aligned catalog and the definition-envelope port
 
-The headline catalog of the main text is the companion Study-1 catalog: the frozen Study-1 detector, the fixed detection procedure, at its baseline settings (SPEI-1, threshold 1.5, radius 4.0 degrees, f = 0.5, q = 0.10) on the SPEIbase v2.11 field, giving 52 CDPE months over 1980 to 2023 and no month in 2024. The Arm A port of the same detector on the staged SPEIbase v2.10 field gives 46 months at the same settings. The difference is a release difference, and it is proven rather than inferred. The detector port is faithful on both fields: run on the v2.11 field it returns exactly the 52 aligned months, and run on the v2.10 field it returns the 46 Arm A months, and the original Study-1 code returns the same month sets on common inputs. The two releases rest on different CRU versions (v2.10 on CRU TS 4.08 and v2.11 on CRU TS 4.09), and their fields put the detector pole buffers on opposite sides of the qualification line in 34 of the 66 distinct months involved. The earlier statement that both studies used the same SPEIbase release was wrong and is withdrawn.
+The headline catalog of the main text is the companion Study-1 catalog: the frozen Study-1 detector, the fixed detection procedure, at its baseline settings (SPEI-1, threshold 1.5, radius 4.0 degrees, f = 0.5, q = 0.10) on the SPEIbase v2.11 field, giving 52 CDPE months over 1980 to 2023 and no month in 2024. The definition-envelope port of the same detector on the staged SPEIbase v2.10 field gives 46 months at the same settings. The difference is a release difference, and it is proven rather than inferred. The detector port is faithful on both fields: run on the v2.11 field it returns exactly the 52 aligned months, and run on the v2.10 field it returns the 46 definition-envelope months, and the original Study-1 code returns the same month sets on common inputs. The two releases rest on different CRU versions (v2.10 on CRU TS 4.08 and v2.11 on CRU TS 4.09), and their fields put the detector pole buffers on opposite sides of the qualification line in 34 of the 66 distinct months involved. The earlier statement that both studies used the same SPEIbase release was wrong and is withdrawn.
 
-The month-level difference is symmetric: the intersection is 32 months, for a Jaccard index, the share of months in either catalog that appear in both, of 0.485. For catalogs of 46 and 52 months over a 528-month window, 4.5 shared months would be expected by chance. The 14 months only in Arm A (v2.10) are: 1982-02, 1984-01, 1985-07, 1990-06, 1990-11, 1994-03, 1995-07, 1998-01, 2005-04, 2006-06, 2007-11, 2008-04, 2008-08, and 2023-07. The 20 months only in the aligned catalog (v2.11) are: 1981-03, 1985-09, 1987-03, 1988-04, 1989-02, 1989-11, 1991-07, 1992-01, 1993-03, 1995-11, 1999-05, 1999-08, 2004-09, 2004-11, 2007-05, 2009-09, 2013-06, 2016-10, 2020-10, and 2022-03.
+The month-level difference is symmetric: the intersection is 32 months, for a Jaccard index, the share of months in either catalog that appear in both, of 0.485. For catalogs of 46 and 52 months over a 528-month window, 4.5 shared months would be expected by chance. The 14 months only in the definition envelope (v2.10) are: 1982-02, 1984-01, 1985-07, 1990-06, 1990-11, 1994-03, 1995-07, 1998-01, 2005-04, 2006-06, 2007-11, 2008-04, 2008-08, and 2023-07. The 20 months only in the aligned catalog (v2.11) are: 1981-03, 1985-09, 1987-03, 1988-04, 1989-02, 1989-11, 1991-07, 1992-01, 1993-03, 1995-11, 1999-05, 1999-08, 2004-09, 2004-11, 2007-05, 2009-09, 2013-06, 2016-10, 2020-10, and 2022-03.
 
 The 15 US-anchored months of the aligned catalog, in which both poles fall inside the CONUS land area (Natural Earth), are: 1980-05, 1987-12, 1988-04, 1995-03, 1999-08, 2001-04, 2004-05, 2004-09, 2005-02, 2007-05, 2011-12, 2013-06, 2015-06, 2016-10, and 2020-05.
 
-Two parts of the alignment cannot be completed from the inputs in hand. SPEIbase v2.11 files for SPEI-3 and SPEI-6 could not be obtained, so no aligned multi-month month sets exist, and the Arm A SPEI-3 and SPEI-6 counts (48 and 51 months on v2.10 at the baseline settings) have no v2.11 counterparts. The companion SPI-1 count does not replicate under the documented specification used for the Arm A SPI-1 sets (22 months at the baseline settings), meaning the documented steps do not reproduce that count, and SPI-1 appears in this paper only as a member of the Arm A envelope family.
+Two parts of the alignment cannot be completed from the inputs in hand. SPEIbase v2.11 files for SPEI-3 and SPEI-6 could not be obtained, so no aligned multi-month month sets exist, and the definition-envelope SPEI-3 and SPEI-6 counts (48 and 51 months on v2.10 at the baseline settings) have no v2.11 counterparts. The companion SPI-1 count does not replicate under the documented specification used for the definition-envelope SPI-1 sets (22 months at the baseline settings), meaning the documented steps do not reproduce that count, and SPI-1 appears in this paper only as a member of the definition-envelope family.
 
-## S2. Corrected Arm B: the tie-break fix, baseline counts, and variance decomposition
+## S2. Corrected reanalysis test: the tie-break fix, baseline counts, and variance decomposition
 
-The original Arm B detector selected each pole as the first cell attaining the field minimum or maximum in index order. The empirical transform, a method that converts observed values to standardized scores using their ranks, caps the standardized value at about 2.146 in absolute value for a 35-year record, so many land cells tie exactly at each pole value in every month, and the log-logistic fit, a three-parameter probability distribution fitted to the water-balance values, has a smaller clip plateau, a ceiling value that many cells share, at 4.753. First-occurrence selection leaves a tied pole at the southernmost tied cell, where a 4.0-degree buffer usually fails the missing-data gate, the rule that rejects a buffer when too many of its cells are missing, so tied configurations returned few or no CDPE months for a reason that has nothing to do with the climate field.
+The original reanalysis-test detector selected each pole as the first cell attaining the field minimum or maximum in index order. The empirical transform, a method that converts observed values to standardized scores using their ranks, caps the standardized value at about 2.146 in absolute value for a 35-year record, so many land cells tie exactly at each pole value in every month, and the log-logistic fit, a three-parameter probability distribution fitted to the water-balance values, has a smaller clip plateau, a ceiling value that many cells share, at 4.753. First-occurrence selection leaves a tied pole at the southernmost tied cell, where a 4.0-degree buffer usually fails the missing-data gate, the rule that rejects a buffer when too many of its cells are missing, so tied configurations returned few or no CDPE months for a reason that has nothing to do with the climate field.
 
 The corrected detector changes only pole selection. All finite cells exactly equal to the field minimum (dry pole) or maximum (wet pole) are collected. A unique extremum, a single driest or wettest cell, is selected as before. With k tied cells, one is chosen uniformly at random among them, meaning each tied cell has the same chance of being picked. Randomness is deterministic: the generator for each pole and month is seeded, started from a fixed number so the same choice comes out every time, with the first 8 bytes (little-endian) of the SHA-256 hash, a fixed-length code computed from a text string, of a documented string that encodes the base seed (20261102), the full scenario key, the month index, and the pole. The archived masked run, deposited in the public GitHub repository named in the Data Availability statement, reproduces exactly (720 of 720 scenarios) under the original detector before the fix is applied, and the corrected baseline scenario reruns bit-identically under the fix.
 
@@ -59,7 +59,7 @@ The corrected variance decomposition of CDPE month counts, a calculation that sp
 | Calibration period | 0.000 | 0.001 | 0.000 | 0.004 |
 | Higher-order interactions | 0.072 | 0.028 | 0.052 | 0.035 |
 
-Log counts are log(1 + n), the zero-safe log, a log that stays defined when the count is zero, used because 272 of the 720 original scenarios are exactly zero. In Arm A, where the tie problem does not arise (the SPEIbase and CRU fields are continuous and tie-free, meaning no two cells share exactly the same value), the threshold share is 0.759 on raw counts and 0.854 on log counts, the radius share is 0.127 and 0.076, and the index share is 0.031 and 0.035. After the fix, the threshold dominates in both sensitivity tests and on both scales, the radius is second, and the fitting distribution contributes essentially nothing in Arm B. The distribution sensitivity of the original Arm B was substantially a tie-breaking artifact, meaning it came from the tie rule rather than from the climate data.
+Log counts are log(1 + n), the zero-safe log, a log that stays defined when the count is zero, used because 272 of the 720 original scenarios are exactly zero. In the definition envelope, where the tie problem does not arise (the SPEIbase and CRU fields are continuous and tie-free, meaning no two cells share exactly the same value), the threshold share is 0.759 on raw counts and 0.854 on log counts, the radius share is 0.127 and 0.076, and the index share is 0.031 and 0.035. After the fix, the threshold dominates in both sensitivity tests and on both scales, the radius is second, and the fitting distribution contributes essentially nothing in the reanalysis test. The distribution sensitivity of the original reanalysis test was substantially a tie-breaking artifact, meaning it came from the tie rule rather than from the climate data.
 
 ## S3. The nClimGrid masked control: how much of the SPEI difference is coverage geometry?
 
@@ -83,7 +83,7 @@ Where both products have data, they show the same phenomenon, but the frozen cov
 
 Within-era ratios use the calendar-stratified ratio-of-means estimator with the year bootstrap restricted to the era years. The era difference is the ratio of the 1996 to 2023 ratio to the 1980 to 1995 ratio, with its own bootstrap interval. Exposed months are 24 in the early era and 28 in the later era for both catalogs.
 
-| Arm | Hazard | 1980 to 1995 | 1996 to 2023 | Era difference |
+| Catalog and timing | Hazard | 1980 to 1995 | 1996 to 2023 | Era difference |
 |---|---|---|---|---|
 | Same-month, aligned 52 | Tornadoes | 0.90 (0.66 to 1.19) | 1.33 (0.82 to 1.76) | 1.47 (0.85 to 2.24) |
 | Same-month, aligned 52 | Hail (at least 1.00 in) | 0.77 (0.60 to 0.98) | 1.08 (0.83 to 1.41) | 1.41 (0.98 to 2.01) |
@@ -98,7 +98,7 @@ Every era-difference interval includes 1, so no era difference is distinguishabl
 
 Median monthly hazard counts in exposed and unexposed months, with the median ratio and a year-bootstrap interval (B = 2000). The US-anchored lagged hail contrast is the only median interval excluding 1, and the median contrasts are descriptive companions to the primary estimators, not tests.
 
-| Arm | Hazard | Median, exposed | Median, unexposed | Median ratio (95 percent interval) |
+| Catalog and timing | Hazard | Median, exposed | Median, unexposed | Median ratio (95 percent interval) |
 |---|---|---|---|---|
 | Same-month, aligned 52 | Tornadoes | 76.0 | 72.0 | 1.06 (0.65 to 1.94) |
 | Same-month, aligned 52 | Hail (at least 1.00 in) | 189.0 | 184.0 | 1.03 (0.63 to 2.07) |
@@ -117,7 +117,7 @@ Median monthly hazard counts in exposed and unexposed months, with the median ra
 
 Range of the stratified ratio point estimate when each exposed month is left out in turn.
 
-| Arm | Hazard | Leave-one-out range | Months left out |
+| Catalog and timing | Hazard | Leave-one-out range | Months left out |
 |---|---|---|---|
 | Same-month, aligned 52 | Tornadoes | 0.99 to 1.20 | 52 |
 | Same-month, aligned 52 | Hail (at least 1.00 in) | 0.92 to 1.05 | 52 |
@@ -198,7 +198,7 @@ Heat waves have no pole-relative strata, because the heat-wave field is a gridME
 
 ## S8. The seven hail configurations with intervals excluding 1
 
-Of the 23 included Arm A envelope configurations for severe hail (at least 10 CDPE months), exactly seven have 95 percent intervals excluding one, the value for no difference, so those seven show a clear elevation. All seven are SPEI-3 or SPEI-6 configurations, the multi-month accumulation definitions.
+Of the 23 included definition-envelope configurations for severe hail (at least 10 CDPE months), exactly seven have 95 percent intervals excluding one, the value for no difference, so those seven show a clear elevation. All seven are SPEI-3 or SPEI-6 configurations, the multi-month accumulation definitions.
 
 | Configuration | Rate ratio (95 percent interval) |
 |---|---|
@@ -216,12 +216,12 @@ Observed intersections of month sets beside the intersections expected if the tw
 
 | Comparison | Set sizes | Observed shared months | Expected by chance | Observed over expected | Jaccard index |
 |---|---|---|---|---|---|
-| SPEI-3 against SPEI-1 (Arm A baselines) | 48 and 46 | 12 | 4.18 | 2.87 | 0.146 |
-| SPEI-6 against SPEI-1 (Arm A baselines) | 51 and 46 | 4 | 4.44 | 0.90 | 0.043 |
-| Aligned v2.11 against Arm A v2.10 (SPEI-1) | 52 and 46 | 32 | 4.53 | 7.06 | 0.485 |
-| NARR against ERA5 (Arm B masked baselines) | 44 and 69 | 17 | 7.23 | 2.35 | 0.177 |
+| SPEI-3 against SPEI-1 (definition-envelope baselines) | 48 and 46 | 12 | 4.18 | 2.87 | 0.146 |
+| SPEI-6 against SPEI-1 (definition-envelope baselines) | 51 and 46 | 4 | 4.44 | 0.90 | 0.043 |
+| Aligned v2.11 against definition-envelope v2.10 (SPEI-1) | 52 and 46 | 32 | 4.53 | 7.06 | 0.485 |
+| NARR against ERA5 (reanalysis-test masked baselines) | 44 and 69 | 17 | 7.23 | 2.35 | 0.177 |
 
-The SPEI-3 overlap is about three times the chance level, while the SPEI-6 overlap with SPEI-1 is at chance (4 observed against 4.44 expected), so a change of timescale to SPEI-6 replaces the catalog rather than resampling it. The aligned and Arm A SPEI-1 catalogs overlap far above chance, as two releases of one product should, and the NARR and ERA5 baseline catalogs, the catalogs built from the two reanalysis datasets, also overlap above chance while sharing only a minority of their months.
+The SPEI-3 overlap is about three times the chance level, while the SPEI-6 overlap with SPEI-1 is at chance (4 observed against 4.44 expected), so a change of timescale to SPEI-6 replaces the catalog rather than resampling it. The aligned and definition-envelope SPEI-1 catalogs overlap far above chance, as two releases of one product should, and the NARR and ERA5 baseline catalogs, the catalogs built from the two reanalysis datasets, also overlap above chance while sharing only a minority of their months.
 
 ## S10. Minimum detectable effect sizes and annual correlations
 
