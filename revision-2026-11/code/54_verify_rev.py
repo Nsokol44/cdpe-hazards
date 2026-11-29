@@ -110,7 +110,11 @@ evidence += (REV / "REVIEWER1_COMMENTS.txt").read_text(
 ev_tokens = set(NUM.findall(evidence))
 STRUCTURAL = {"3", "4", "7", "9", "12", "13", "1963", "2014",
               "2.3", "91", "142", "730", "736", "259", "267",
-              "10.1175", "1.00", "20", "60", "36"}
+              "10.1175", "1.00", "20", "60", "36",
+              # 2026-11-29 Discussion literature pass: year of the newly
+              # added Moore et al. (2024) reference, rendered in the
+              # in-text citation; a citation year, not a data number.
+              "2024"}
 ALLOWED_ADD = ev_tokens | STRUCTURAL
 ALLOWED_REMOVE = {
     # old month-paired interval tokens (Section 3.3, Discussion)
